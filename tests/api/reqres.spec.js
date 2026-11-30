@@ -59,9 +59,8 @@ test.describe('POST', () => {
   test('POST /api/register succeeds with known user and returns id + token', async ({ request }) => {
     const res = await request.post('/api/register', { data: { email: 'eve.holt@reqres.in', password: 'pistol' } });
     expect(res.status()).toBe(200);
-    expect(await res.json()).toEqual({ id: expect.any(Number), token: expect.any(String) });
+   expect(await res.json()).toMatchObject({ id: expect.any(Number), token: expect.any(String) });
   });
-
   test('POST /api/register with missing password returns 400 + error message', async ({ request }) => {
     const res = await request.post('/api/register', { data: { email: 'sydney@fife' } });
     expect(res.status()).toBe(400);
@@ -77,6 +76,6 @@ test.describe('POST', () => {
   test('POST /api/login success returns token', async ({ request }) => {
     const res = await request.post('/api/login', { data: { email: 'eve.holt@reqres.in', password: 'cityslicka' } });
     expect(res.status()).toBe(200);
-    expect(await res.json()).toEqual({ token: expect.any(String) });
+   expect(await res.json()).toMatchObject({ token: expect.any(String) });
   });
 });

@@ -38,13 +38,9 @@ test.describe('problem_user known defects', () => {
 test.describe('performance_glitch_user', () => {
   test('BUG-04 login completes within 2 seconds', async ({ page }) => {
     test.fail();
-    await page.goto('/');
-    await page.locator('[data-test="username"]').fill('performance_glitch_user');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    const start = Date.now();
-    await page.locator('[data-test="login-button"]').click();
-    await page.waitForURL(/inventory/);
-    expect(Date.now() - start).toBeLessThan(2000);
+    const startedAt = Date.now();
+    await loginOk(page, 'performance_glitch_user');
+    expect(Date.now() - startedAt).toBeLessThan(2000);
   });
 });
 

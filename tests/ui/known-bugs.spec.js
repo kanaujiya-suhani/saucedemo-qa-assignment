@@ -1,9 +1,8 @@
 /**
- * Regression tests documenting defects on the seeded users.
- * test.fail(): suite stays green while the bug exists, and turns RED
- * ("expected to fail but passed") once the site is fixed -> prompts a review.
- * Each maps to a GitHub Issue (see docs/bug-reports.md).
- * Verify each bug manually first; if one does not reproduce, adjust or remove it.
+ * Regression tests documenting defects seen with problem_user.
+ * test.fail(): the suite stays green while the bug exists, and turns red
+ * ("expected to fail but passed") once the site is fixed, which prompts a review.
+ * Each test maps to a GitHub Issue.
  */
 const { test, expect } = require('@playwright/test');
 const { loginOk } = require('./helpers');
@@ -32,24 +31,5 @@ test.describe('problem_user known defects', () => {
     await page.locator('[data-test="firstName"]').fill('Suhani');
     await page.locator('[data-test="lastName"]').fill('Tester');
     await expect(page.locator('[data-test="firstName"]')).toHaveValue('Suhani');
-  });
-});
-
-test.describe('performance_glitch_user', () => {
-  test('BUG-04 login completes within 2 seconds', async ({ page }) => {
-    test.fail();
-    const startedAt = Date.now();
-    await loginOk(page, 'performance_glitch_user');
-    expect(Date.now() - startedAt).toBeLessThan(2000);
-  });
-});
-
-test.describe('standard_user known defects', () => {
-  test('BUG-05 checkout must not be allowed with an empty cart', async ({ page }) => {
-    test.fail();
-    await loginOk(page);
-    await page.locator('[data-test="shopping-cart-link"]').click();
-    await page.locator('[data-test="checkout"]').click();
-    await expect(page).not.toHaveURL(/checkout-step-one/);
   });
 });

@@ -2,7 +2,7 @@
 
 ![Tests](https://github.com/kanaujiya-suhani/saucedemo-qa-assignment/actions/workflows/ci.yml/badge.svg)
 
-(2-3 lines: maine kya kiya. Jaise manual testing, bug reports, Playwright automation aur API tests.)
+This repository contains my QA assignment for SauceDemo (https://www.saucedemo.com/) and the ReqRes API (https://reqres.in). It includes a test plan, 38 manual test cases, bug reports raised as GitHub Issues, Playwright UI automation, and automated API tests. The automated suite also runs on GitHub Actions on every push.)
 
 ## What is in this repo
 
